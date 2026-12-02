@@ -4,16 +4,16 @@
 pages:
   - name: 'Ask for free seeds, seedlings, fertilizers, or fingerlings'
     slug: 'ask-for-free-seeds-seedlings-fertilizers-or-fingerlings'
-    description: 'How to request free agricultural inputs like seeds, seedlings, fertilizers, and fingerlings from your local government.'
+    description: 'Ask the Sipocot Municipal Agriculture Office about current seed, fertilizer, seedling, and fish fingerling assistance, eligibility, and application schedules.'
     
   - name: 'Get veterinary services for livestock'
     slug: 'get-veterinary-services-for-livestock'
-    description: 'Access veterinary services for your livestock and farm animals from local government veterinarians.'
+    description: 'Contact the Municipal Agriculture Office for livestock health advice, veterinary services, vaccination or disease reporting, and current availability.'
     
   - name: 'Attend farming or fishing training'
     slug: 'attend-farming-or-fishing-training'
-    description: 'Join training programs for farming and fishing techniques offered by your local government.'
+    description: 'Find out how to join local agriculture and fisheries training through the Municipal Agriculture Office, ATI Bicol, and DA programs.'
     
-  - name: 'Borrow farm tools or equipment from the LGU'
+  - name: 'Request access to shared farm machinery and equipment'
     slug: 'borrow-farm-tools-or-equipment-from-the-lgu'
-    description: 'How to borrow farm tools and equipment from your local government unit.'
+    description: 'Ask about shared machinery through farmer cooperatives and associations, DA-PHilMech programs, and the Municipal Agriculture Office.'
