@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, MapPin, Radio, Search, Waves } from 'lucide-react';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
-import { sipocotWaterLevelSensors } from '../data/waterLevelSensors';
+import { sipocotPhilsensorsStations } from '../data/waterLevelSensors';
 
 const mapsUrl = (latitude?: number, longitude?: number, name = 'Sipocot') =>
   latitude != null && longitude != null
@@ -12,36 +12,38 @@ const mapsUrl = (latitude?: number, longitude?: number, name = 'Sipocot') =>
 export default function WaterLevelSensors() {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
+  const [sensorType, setSensorType] = useState('All');
 
-  const filtered = useMemo(() => sipocotWaterLevelSensors.filter(sensor => {
+  const filtered = useMemo(() => sipocotPhilsensorsStations.filter(sensor => {
     const searchText = `${sensor.name} ${sensor.alternateNames?.join(' ') ?? ''} ${sensor.municipality} ${sensor.province} ${sensor.sensorType}`.toLowerCase();
     return searchText.includes(query.trim().toLowerCase())
-      && (status === 'All' || sensor.status === status);
-  }), [query, status]);
+      && (status === 'All' || sensor.status === status)
+      && (sensorType === 'All' || sensor.sensorType === sensorType);
+  }), [query, status, sensorType]);
 
-  const nonOperationalCount = sipocotWaterLevelSensors.filter(sensor => sensor.status === 'Non-operational').length;
-  const unconfirmedCount = sipocotWaterLevelSensors.filter(sensor => sensor.status === 'Not confirmed').length;
+  const waterLevelCount = sipocotPhilsensorsStations.filter(sensor => sensor.sensorType === 'Waterlevel').length;
+  const rainSensorCount = sipocotPhilsensorsStations.filter(sensor => sensor.sensorType === 'Rain2').length;
 
   return <>
     <SEO
-      title="Water Level Sensors in Sipocot"
-      description="Find PhilSensors water-level monitoring stations in Sipocot, Camarines Sur, with station locations, published status, and links to source data."
-      keywords="Sipocot water level sensor, Sipocot flood monitoring, Tara Bridge sensor, Calagbangan Bridge sensor, PhilSensors"
+      title="PhilSensors Stations in Sipocot"
+      description="Find PhilSensors water-level and rainfall monitoring stations in Sipocot, Camarines Sur, with published station types, status, and data sources."
+      keywords="Sipocot water level sensor, Sipocot rainfall sensor, Sipocot flood monitoring, Tara Bridge sensor, Calagbangan Bridge sensor, PhilSensors"
     />
     <header className="bg-[#0b3b8c] text-white">
       <div className="container mx-auto px-4 py-10">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-100">BetterSipocot · Flood Monitoring</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">Water Level Sensors in Sipocot</h1>
-        <p className="mt-3 max-w-3xl text-blue-100">Browse PhilSensors water-level monitoring stations identified in Sipocot, Camarines Sur. Check the source for live status and current readings before making safety decisions.</p>
+        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-100">BetterSipocot · PhilSensors</p>
+        <h1 className="text-3xl font-bold sm:text-4xl">Monitoring Stations in Sipocot</h1>
+        <p className="mt-3 max-w-3xl text-blue-100">Browse PhilSensors water-level and rain monitoring stations identified in Sipocot, Camarines Sur. Filter by sensor type and check the source for live status and current readings.</p>
       </div>
     </header>
 
     <Section className="px-4 py-8">
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         {[
-          { label: 'Sipocot stations listed', value: sipocotWaterLevelSensors.length, icon: Radio },
-          { label: 'Shown non-operational', value: nonOperationalCount, icon: Waves },
-          { label: 'Status not confirmed', value: unconfirmedCount, icon: MapPin },
+          { label: 'Sipocot stations listed', value: sipocotPhilsensorsStations.length, icon: Radio },
+          { label: 'Waterlevel sensors', value: waterLevelCount, icon: Waves },
+          { label: 'Rain2 sensors', value: rainSensorCount, icon: MapPin },
         ].map(item => <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="flex items-center gap-2 text-sm text-gray-500"><item.icon className="h-4 w-4 text-primary-700"/>{item.label}</div>
           <p className="mt-2 text-2xl font-bold text-gray-900">{item.value}</p>
@@ -49,7 +51,7 @@ export default function WaterLevelSensors() {
       </div>
 
       <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-        <strong>Data and safety note:</strong> This is a reference directory, not a live flood-warning service. The Tara Bridge status and coordinates are transcribed from the supplied PhilSensors screenshot. The Calagbangan entry is identified in a public station data request; its map pin marks the bridge and is approximate, not a verified sensor position. The visible Tara Bridge records return ERR, so this page does not display a water-level measurement.
+        <strong>Data and safety note:</strong> This is a reference directory, not a live flood-warning service. The station list is filtered to Sipocot and includes different sensor types. The Tara Bridge status and coordinates are transcribed from the supplied PhilSensors screenshot. The Calagbangan entry is identified in a public station data request; its map pin marks the bridge and is approximate, not a verified sensor position. The visible Tara Bridge records return ERR, so this page does not display a water-level measurement.
       </div>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
@@ -62,9 +64,14 @@ export default function WaterLevelSensors() {
           <option>Non-operational</option>
           <option>Not confirmed</option>
         </select>
+        <select aria-label="Filter by sensor type" value={sensorType} onChange={event => setSensorType(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm">
+          <option value="All">All sensor types</option>
+          <option>Waterlevel</option>
+          <option>Rain2</option>
+        </select>
       </div>
 
-      <p className="mb-3 text-sm text-gray-500">Showing {filtered.length} of {sipocotWaterLevelSensors.length} water-level stations filtered to Sipocot</p>
+      <p className="mb-3 text-sm text-gray-500">Showing {filtered.length} of {sipocotPhilsensorsStations.length} PhilSensors stations filtered to Sipocot</p>
 
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         <div className="overflow-x-auto">

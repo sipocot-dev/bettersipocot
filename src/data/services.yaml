@@ -4,9 +4,9 @@
 # Non-technical users can easily edit this file to add, remove, or modify service categories
 
 categories:
-  - category: 'Water Level Sensors'
+  - category: 'PhilSensors Monitoring Stations'
     slug: 'water-level-sensors'
-    description: 'Find water-level monitoring stations in Sipocot and check their published operating status and data sources.'
+    description: 'Find water-level and rain monitoring stations in Sipocot and check their published operating status and data sources.'
     icon: 'Waves'
 
   # Banking & Financial Services

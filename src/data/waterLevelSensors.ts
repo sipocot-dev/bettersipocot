@@ -17,11 +17,11 @@ export type WaterLevelSensor = {
 
 const philsensorsUrl = 'https://philsensors.asti.dost.gov.ph/site/data';
 
-// Sipocot WLMS stations found in the public PhilSensors station references.
+// Sipocot monitoring stations found in the public PhilSensors station references.
 // The Tara Bridge values below were transcribed from the user-provided
 // PhilSensors screenshot. Calagbangan coordinates identify the bridge only;
 // they are not verified sensor coordinates.
-export const sipocotWaterLevelSensors: WaterLevelSensor[] = [
+export const sipocotPhilsensorsStations: WaterLevelSensor[] = [
   {
     name: 'Tara Bridge',
     municipality: 'Sipocot',
@@ -52,5 +52,17 @@ export const sipocotWaterLevelSensors: WaterLevelSensor[] = [
     sourceUrl:
       'https://www.foi.gov.ph/agencies/asti/request-for-bicol-river-basin-philsensors-rainfall-and-water-level-data-for-thesis/',
     locationSourceUrl: 'https://mapcarta.com/W1008754540',
+  },
+  {
+    name: 'Villazar North Barangay Hall',
+    alternateNames: ['Villazar North Brgy. Hall'],
+    municipality: 'Sipocot',
+    province: 'Camarines Sur',
+    region: 'Region V',
+    sensorType: 'Rain2',
+    status: 'Not confirmed',
+    dataNote:
+      'The supplied PhilSensors station list shows a Rain2 sensor at Villazar North Brgy. Hall, Sipocot. Current operating status, coordinates, and readings were not shown.',
+    sourceUrl: philsensorsUrl,
   },
 ];
