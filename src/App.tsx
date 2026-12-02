@@ -18,6 +18,7 @@ import Education from './pages/Education';
 import HealthServices from './pages/HealthServices';
 import Churches from './pages/Churches';
 import BankingServices from './pages/BankingServices';
+import WaterLevelSensors from './pages/WaterLevelSensors';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
               <Route path="/services/health-services" element={<HealthServices />} />
               <Route path="/services/churches-worship" element={<Churches />} />
               <Route path="/services/banking-financial-services" element={<BankingServices />} />
+              <Route path="/services/water-level-sensors" element={<WaterLevelSensors />} />
               <Route path="/services/:category" element={<Services />} />
               <Route path="/services" element={<Services />} />
               <Route
