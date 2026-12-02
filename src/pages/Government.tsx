@@ -49,9 +49,9 @@ const Government: React.FC = () => {
     return (
       <>
         <SEO
-          title="Services"
-          description={`All services provided by the ${siteConfig.name} government. Find what you need for citizenship, business, education, and more.`}
-          keywords="government services, public services, local government, civic services"
+          title="Local Government"
+          description={`Explore departments, public information, reports, and local government resources for ${siteConfig.location}.`}
+          keywords="Sipocot local government, Sipocot government offices, Camarines Sur"
         />
         <GovernmentActivitySection
           title={`All local government services`}
@@ -62,6 +62,8 @@ const Government: React.FC = () => {
   }
   if (!categoryData) {
     return (
+      <>
+      <SEO title="Category not found" description="This government category could not be found." noIndex />
       <Section className="p-3 mb-12">
         <Breadcrumbs className="mb-8" />
         <Banner
@@ -71,6 +73,7 @@ const Government: React.FC = () => {
           icon
         />
       </Section>
+      </>
     );
   }
 

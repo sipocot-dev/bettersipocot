@@ -128,6 +128,8 @@ export default function Document({
 
   if (error) {
     return (
+      <>
+      <SEO title="Page not found" description="The requested information could not be found." noIndex />
       <Section className="p-3 mb-12">
         <Breadcrumbs className="mb-8" items={breadcrumbs} />
         <Banner
@@ -137,6 +139,7 @@ export default function Document({
           icon
         />
       </Section>
+      </>
     );
   }
 

@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async';
 import { siteConfig } from '../config/site';
-import { emergencyHotlines } from '../data/hotlines';
 
 interface SEOProps {
   title?: string;
@@ -30,7 +29,8 @@ export default function SEO({
 
   // Canonical URL always points at the primary domain, with the current path
   const path = typeof window !== 'undefined' ? window.location.pathname : '/';
-  const canonicalUrl = url || `${siteConfig.url}${path === '/' ? '' : path}`;
+  const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const canonicalUrl = url || `${siteConfig.url}${normalizedPath === '/' ? '' : normalizedPath}`;
   const fullImage = image || siteConfig.ogImage;
   const imageAlt = `${siteConfig.brand} - ${siteConfig.location}`;
   const twitterHandle = siteConfig.twitterHandle;
@@ -47,26 +47,12 @@ export default function SEO({
         inLanguage: 'en-PH',
       },
       {
-        '@type': 'GovernmentOrganization',
+        '@type': 'Organization',
         '@id': `${siteConfig.url}/#organization`,
-        name: `Municipality of ${siteConfig.name}`,
+        name: siteConfig.brand,
         url: siteConfig.url,
         logo: `${siteConfig.url}/logo.png`,
-        email: siteConfig.email,
-        telephone: siteConfig.phone,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: siteConfig.name,
-          addressRegion: siteConfig.province,
-          addressCountry: 'PH',
-        },
-        contactPoint: emergencyHotlines.map(hotline => ({
-          '@type': 'ContactPoint',
-          contactType: `Emergency hotline - ${hotline.label}`,
-          telephone: `+${hotline.tel.replace(/^\+/, '')}`,
-          areaServed: 'PH',
-          availableLanguage: ['English', 'Filipino'],
-        })),
+        description: siteConfig.description,
       },
     ],
   };
@@ -74,7 +60,7 @@ export default function SEO({
   return (
     <Helmet>
       {/* Basic Meta Tags */}
-      <html lang="en" />
+      <html lang="en-PH" />
       <title>{fullTitle}</title>
       <meta name="description" content={fullDescription} />
       <meta name="keywords" content={fullKeywords} />

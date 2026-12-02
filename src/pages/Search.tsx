@@ -4,6 +4,7 @@ import { useQueryState } from 'nuqs';
 import { Search as SearchIcon } from 'lucide-react';
 import { searchContent } from '../lib/searchIndex';
 import type { SearchHit } from '../lib/meilisearch';
+import SEO from '../components/SEO';
 
 export default function Search() {
   const [query, setQuery] = useQueryState('q', { defaultValue: '' });
@@ -38,6 +39,8 @@ export default function Search() {
   }, [query]);
 
   return (
+    <>
+    <SEO title="Search" description="Search local services and government information for Sipocot, Camarines Sur." noIndex />
     <main className="container mx-auto px-4 py-8 max-w-3xl">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Search</h1>
 
@@ -110,5 +113,6 @@ export default function Search() {
         </div>
       )}
     </main>
+    </>
   );
 }

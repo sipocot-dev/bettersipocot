@@ -62,6 +62,8 @@ const Services: React.FC = () => {
   }
   if (!categoryData) {
     return (
+      <>
+      <SEO title="Category not found" description="This service category could not be found." noIndex />
       <Section className="p-3 mb-12">
         <Breadcrumbs className="mb-8" />
         <Banner
@@ -71,6 +73,7 @@ const Services: React.FC = () => {
           icon
         />
       </Section>
+      </>
     );
   }
 
